@@ -4,7 +4,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "mwangaza-enquiry",
+        "path": "YOUR_TALLY_WEBHOOK_PATH",
         "options": {}
       },
       "type": "n8n-nodes-base.webhook",
@@ -14,8 +14,7 @@
         16
       ],
       "id": "b7c24926-ac19-4da4-8b74-40d4211986e2",
-      "name": "Webhook",
-      "webhookId": "464db3cd-37e6-463e-a88f-77d646d2e676"
+      "name": "Webhook"
     },
     {
       "parameters": {
@@ -100,17 +99,11 @@
         240
       ],
       "id": "7cc27981-4103-4c1d-9050-f9ada7d2ccaf",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "VI8BN6V6XUuFarGi",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {
-        "jsonSchemaExample": "{\n  \"email_subject\": \"Your Solar Enquiry with Mwangaza\",\n  \"email_body\": \"Hello Isaac, thank you for reaching out...\",\n  \"enquiry_saved\": true,\n  \"short_summary\": \"Customer in Nairobi requesting a solar quotation.\",\n  \"needs_human_follow_up\": false\n}\n"
+        "jsonSchemaExample": "{\n  \"email_subject\": \"Your Solar Enquiry with Mwangaza\",\n  \"email_body\": \"Hello, thank you for reaching out...\",\n  \"enquiry_saved\": true,\n  \"short_summary\": \"Customer in Nairobi requesting a solar quotation.\",\n  \"needs_human_follow_up\": false\n}\n"
       },
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
@@ -128,15 +121,14 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1dlMjhD5vikKuj9kqQmZzCOVI282rPhAG4tqVUXW-Lng",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "id"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "Enquiries",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dlMjhD5vikKuj9kqQmZzCOVI282rPhAG4tqVUXW-Lng/edit#gid=0"
+          "cachedResultName": "Enquiries"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -247,13 +239,7 @@
         304
       ],
       "id": "ca25c9bf-be0a-4a2f-85b3-c855c9817b10",
-      "name": "Save_Customer_Enquiry",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "HsQXYKRxdJHM1R7m",
-          "name": "Google Sheets account"
-        }
-      }
+      "name": "Save_Customer_Enquiry"
     },
     {
       "parameters": {
@@ -261,17 +247,15 @@
         "toolDescription": "Use this tool when the customer asks about Mwangaza's services, package features, coverage, maintenance or quotation process. Search the approved company information and return matching facts. Do not guess if no reliable information is found.",
         "documentId": {
           "__rl": true,
-          "value": "1dlMjhD5vikKuj9kqQmZzCOVI282rPhAG4tqVUXW-Lng",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
-          "cachedResultName": "Mwangaza Customer Enquiries.",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dlMjhD5vikKuj9kqQmZzCOVI282rPhAG4tqVUXW-Lng/edit?usp=drivesdk"
+          "cachedResultName": "Mwangaza Customer Enquiries."
         },
         "sheetName": {
           "__rl": true,
           "value": 422488480,
           "mode": "list",
-          "cachedResultName": "Mwangaza Company Information.",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dlMjhD5vikKuj9kqQmZzCOVI282rPhAG4tqVUXW-Lng/edit#gid=422488480"
+          "cachedResultName": "Mwangaza Company Information."
         },
         "options": {}
       },
@@ -282,13 +266,7 @@
         288
       ],
       "id": "a753ee16-daa2-415f-a9c3-c9b5c0c4a4e7",
-      "name": "Search_Company_Information",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "HsQXYKRxdJHM1R7m",
-          "name": "Google Sheets account"
-        }
-      }
+      "name": "Search_Company_Information"
     },
     {
       "parameters": {
@@ -307,14 +285,7 @@
         -160
       ],
       "id": "13e1ae0f-1762-46dd-bee0-cd29bfdafb40",
-      "name": "Send a message",
-      "webhookId": "289d1a42-b8b4-4ab5-97db-9146c5509d84",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "ZQ3mrWXPTzE1Ao4J",
-          "name": "Gmail account"
-        }
-      }
+      "name": "Send a message"
     },
     {
       "parameters": {
@@ -385,7 +356,7 @@
     },
     {
       "parameters": {
-        "sendTo": "isaactitus100@gmail.com",
+        "sendTo": "YOUR_TEAM_NOTIFICATION_EMAIL",
         "subject": "=Human Follow-Up Needed: {{ $('Edit Fields').item.json['Full Name'] }} ({{ $('Edit Fields').item.json.Location }})",
         "emailType": "text",
         "message": "=A customer enquiry requires human follow-up:\n\nName: {{ $('Edit Fields').item.json['Full Name'] }}\nPhone: {{ $('Edit Fields').item.json.Phone }}\nEmail: {{ $('Edit Fields').item.json.Email }}\nLocation: {{ $('Edit Fields').item.json.Location }}\nService: {{ $('Edit Fields').item.json.Service_Interest }}\n\nAI Summary: {{ $json.output.short_summary }}\nOriginal Message: {{ $('Edit Fields').item.json['Customer Message'] }}\n",
@@ -400,14 +371,7 @@
         80
       ],
       "id": "2879e0b1-456b-4339-a6c9-f138dda06983",
-      "name": "Send a message1",
-      "webhookId": "2dd2ac95-9775-4536-99b4-cc65ea0437fd",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "ZQ3mrWXPTzE1Ao4J",
-          "name": "Gmail account"
-        }
-      }
+      "name": "Send a message1"
     }
   ],
   "pinData": {},
@@ -517,17 +481,12 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "9673491c-f603-41b8-8471-edc096829cf8",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "92559aec243b989dd8aba9c0d8cdf9cdce14832ba1c7c83e9ae6118d7d144c9e"
-  },
+  "meta": {},
   "nodeGroups": [],
-  "id": "ZgmvQq4fr7ur10Rj",
   "tags": []
 }
