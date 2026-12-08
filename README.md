@@ -65,5 +65,11 @@ An end-to-end automated customer enquiry workflow built with **n8n**, **Tally**,
 1. Download [`mwangaza-customer-enquiry-agent.json`](./mwangaza-customer-enquiry-agent.json).
 2. In **n8n**, create a new workflow, click the top-right menu (`•••`) → **Import from File**, and select the JSON file.
 3. Reconnect your **Google Gemini**, **Google Sheets**, and **Gmail** credentials.
-4. Update the Google Sheet IDs in `Save_Customer_Enquiry` and `Search_Company_Information` to point to your own spreadsheet tabs.
-5. Click **Publish** in n8n and paste the **Production Webhook URL** into your Tally form's **Webhooks** integration.
+4. Replace `YOUR_GOOGLE_SHEET_ID` in both Google Sheets tool nodes with your own spreadsheet ID and select the correct tabs.
+5. Replace `YOUR_TALLY_WEBHOOK_PATH` with a unique webhook path, then configure the matching production webhook URL in Tally.
+6. Set `YOUR_TEAM_NOTIFICATION_EMAIL` in the internal escalation Gmail node.
+7. Reconnect your own Gemini, Google Sheets, and Gmail credentials, test with fictional customer data, and only then publish the workflow.
+
+## Security & Configuration Notes
+
+This repository is a reusable portfolio template, not a ready-connected deployment. The exported workflow has been set inactive and sanitised: credential references, instance-specific workflow identifiers, webhook IDs, the original spreadsheet ID, and the personal escalation email have been removed or replaced with placeholders. Configure your own credentials, spreadsheet, webhook path, and notification address before testing. Do not commit live credentials, private customer records, or production webhook URLs.
